@@ -50,10 +50,6 @@ export async function GET(request: Request) {
     .order("date", { ascending: false })
     .order("created_at", { ascending: false });
 
-  if (userId) {
-    query = query.eq("plots.user_id", userId);
-  }
-
   const { data, error } = await query;
 
   if (error) {
@@ -66,10 +62,10 @@ export async function GET(request: Request) {
   }
 
   const filteredData = userId
-    ? data?.filter((item) => item.plots !== null)
+    ? data?.filter((item: any) => item.plots && item.plots.user_id === userId)
     : data;
 
-  const formattedData = filteredData?.map((item) => {
+  const formattedData = filteredData?.map((item: any) => {
     if (item.plots) {
       return {
         ...item,

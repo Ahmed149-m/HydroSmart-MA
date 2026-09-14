@@ -1,4 +1,3 @@
-import { formatPlot } from "@/lib/datasets";
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 
@@ -27,10 +26,6 @@ export async function GET(request: Request) {
     `)
     .order("date", { ascending: false });
 
-  if (userId) {
-    query = query.eq("plots.user_id", userId);
-  }
-
   const { data, error } = await query;
 
   if (error) {
@@ -43,7 +38,7 @@ export async function GET(request: Request) {
   }
 
   const filteredData = userId
-    ? data?.filter((item) => item.plots !== null)
+    ? data?.filter((item: any) => item.plots && item.plots.user_id === userId)
     : data;
 
   return NextResponse.json(filteredData);
