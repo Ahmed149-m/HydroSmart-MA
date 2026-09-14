@@ -6,6 +6,8 @@ HydroSmart est un projet de gestion agricole centré sur l'irrigation intelligen
 - une application web d'administration construite avec `Next.js`
 - une application mobile agriculteur construite avec `Flutter`
 
+> 📄 **Article Scientifique (SoftwareX):** Retrouvez l'article de recherche complet dans [ARTICLE.md](file:///c:/Users/aadmin/Desktop/HydroSmart/ARTICLE.md).
+
 Les deux applications s'appuient sur `Supabase` pour stocker les agriculteurs, les parcelles, les donnees meteo, les recommandations d'irrigation et l'historique.
 
 ## Vue d'ensemble
