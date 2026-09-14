@@ -13,6 +13,20 @@ const protectedRoutes = [
 export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
+  // Enable CORS for API endpoints (handles OPTIONS preflight requests)
+  if (pathname.startsWith("/api")) {
+    const isOptions = request.method === "OPTIONS";
+    const response = isOptions
+      ? new NextResponse(null, { status: 200 })
+      : NextResponse.next();
+
+    response.headers.set("Access-Control-Allow-Origin", "*");
+    response.headers.set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    response.headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With, Accept");
+
+    return response;
+  }
+
   const isProtectedRoute = protectedRoutes.some((route) =>
     pathname.startsWith(route)
   );
@@ -34,6 +48,7 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/api/:path*",
     "/dashboard/:path*",
     "/farmers/:path*",
     "/plots/:path*",
